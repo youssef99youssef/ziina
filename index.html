@@ -567,7 +567,6 @@
                             </div>
                         </div>
                         <div class="offer-pricing">
-                            <!-- سعر العبوة الواحدة: 250 درهم -->
                             <span class="price-final">250 درهم</span>
                         </div>
                     </label>
@@ -582,7 +581,6 @@
                             </div>
                         </div>
                         <div class="offer-pricing">
-                            <!-- سعر العبوتين بعد خصم 10%: 450 درهم بدل 500 DH -->
                             <span class="price-final">450 درهم</span>
                             <span class="price-old">500 DH</span>
                         </div>
@@ -598,7 +596,6 @@
                             </div>
                         </div>
                         <div class="offer-pricing">
-                            <!-- سعر 3 عبوات بعد خصم 20%: 600 درهم بدل 750 DH -->
                             <span class="price-final">600 درهم</span>
                             <span class="price-old">750 DH</span>
                         </div>
@@ -663,10 +660,10 @@
     <script>
         // رقم الواتساب المحدث لمتجر زينة
         const STORE_PHONE_NUMBER = "212639213483";
-        const BASE_UNIT_PRICE = 250; // تعديل السعر الأساسي للعبوة الواحدة إلى 250 درهم
+        const BASE_UNIT_PRICE = 250;
 
         let currentQuantity = 2;
-        let currentFinalPrice = 450; // تعديل السعر النهائي الافتراضي لـ 2 عبوات بخصم 10% إلى 450 درهم
+        let currentFinalPrice = 450;
         let currentDiscountPercent = 10;
 
         // تبديل الصور في المعرض
@@ -700,7 +697,7 @@
             document.getElementById('finalDisplay').innerText = `${finalPrice} درهم`;
         }
 
-        // إرسال الطلب عبر الواتساب
+        // إرسال الطلب عبر الواتساب + تسجيل حدث Purchase في Meta Pixel
         function sendOrder(e) {
             e.preventDefault();
 
@@ -709,6 +706,16 @@
             const city = document.getElementById('city').value;
             const subtotal = currentQuantity * BASE_UNIT_PRICE;
             const discountAmount = subtotal - currentFinalPrice;
+
+            // إرسال حدث Purchase إلى Meta Pixel بقيمة الطلب
+            if (typeof fbq === 'function') {
+                fbq('track', 'Purchase', {
+                    value: currentFinalPrice,
+                    currency: 'MAD',
+                    content_name: 'Viedermina Contour Yeux 3 en 1',
+                    num_items: currentQuantity
+                });
+            }
 
             const message = `🌸 *طلب جديد من متجر زينة (Zeina)* 🌸%0A` +
                             `------------------------------%0A` +
