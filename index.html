@@ -404,4 +404,310 @@
             display: flex;
             justify-content: center;
             padding: 0 16px;
-            z-index: 9
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .floating-order-btn {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.45);
+            animation: pulse-animation 2s infinite;
+            border: 2px solid #ffffff;
+            transition: transform 0.2s ease;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65); }
+            70% { box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ترويسة متجر زينة -->
+    <header class="store-header">
+        <div class="store-logo">زينة <span>ZEINA</span></div>
+    </header>
+
+    <!-- شريط الإعلان -->
+    <div class="top-bar">
+        ✨ عناية استثنائية من متجر زينة + التوصيل متوفر والدفع بعد الاستلام ✨
+    </div>
+
+    <div class="container">
+        
+        <!-- استعراض الفيديو والصور (Media Showcase) -->
+        <div class="media-showcase">
+            <!-- فيديو المنتج التطبيقي -->
+            <div class="video-box">
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://iframe.videodelivery.net/3644770770db5b78bc5bc0e8d54a928a?autoplay=true&loop=true&muted=true" 
+                        allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" 
+                        allowfullscreen="true">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- صور المنتج مع إمكانية التبديل بالنقر -->
+            <div class="gallery-box">
+                <div class="main-img-box">
+                    <img id="mainDisplayImage" src="https://mowarid.ma/api/media/1785042441189-shopify-migration-e454addc-contour-yeux-3-en-1-tonicit-vi-0.jpg" alt="Viedermina Contour Yeux">
+                </div>
+                <div class="thumbnails-row">
+                    <div class="thumb active" onclick="switchImage('https://mowarid.ma/api/media/1785042441189-shopify-migration-e454addc-contour-yeux-3-en-1-tonicit-vi-0.jpg', this)">
+                        <img src="https://mowarid.ma/api/media/1785042441189-shopify-migration-e454addc-contour-yeux-3-en-1-tonicit-vi-0.jpg" alt="صورة 1">
+                    </div>
+                    <div class="thumb" onclick="switchImage('https://mowarid.ma/api/media/1785436762568-202102_d2403231-a7a8-402d-979f-952be9aec8af.jpg', this)">
+                        <img src="https://mowarid.ma/api/media/1785436762568-202102_d2403231-a7a8-402d-979f-952be9aec8af.jpg" alt="صورة 2">
+                    </div>
+                    <div class="thumb" onclick="switchImage('https://mowarid.ma/api/media/1785437183264-hf_20260718_202102_b2ae455e-8ced-4166-81f4-d28f6786d95b.jpg', this)">
+                        <img src="https://mowarid.ma/api/media/1785437183264-hf_20260718_202102_b2ae455e-8ced-4166-81f4-d28f6786d95b.jpg" alt="صورة 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تفاصيل المنتج (العربية والفرنسية) -->
+        <div class="card">
+            <!-- العربية -->
+            <div dir="rtl">
+                <h2>نظرة شابة، مضيئة ومفعمة بالحيوية</h2>
+                <p>اكتشفي <strong>محيط العينين 3 في 1 Viedermina Contour Yeux</strong> — عناية فائقة الفعالية صُممت لتعالج في وقت واحد العلامات الثلاث الرئيسية لإرهاق النظرة: التجاعيد، الهالات السوداء والانتفاخات.</p>
+                <p>مزود بـ <strong>كرة تطبيق تدليك (applicateur bille)</strong> تمنحك إحساساً منعشاً ومخففاً للضغط يقلل تورم محيط العينين فوراً.</p>
+                
+                <h3>الفوائد والمميزات الرئيسية</h3>
+                <ul>
+                    <li><span class="icon">✨</span> <strong>مقاوم علامات الشيخوخة:</strong> يقلل التجاعيد والخطوط الدقيقة حول العينين بوضوح.</li>
+                    <li><span class="icon">👁️</span> <strong>مخفف الهالات السوداء:</strong> يخفف ظلال الهالات ويضيء النظرة.</li>
+                    <li><span class="icon">💧</span> <strong>مقاوم الانتفاخات:</strong> يخفف التورم ويزيد من شد المنطقة.</li>
+                </ul>
+
+                <h3>المكونات الفعالة</h3>
+                <ul>
+                    <li><span class="icon">🔬</span> <strong>Syn®-eye:</strong> عنصر فعال قوي مقاوم للتجاعيد ينعم ويملأ البشرة.</li>
+                    <li><span class="icon">✨</span> <strong>كولاجين (Collagène):</strong> يشد المنطقة ويعيد المرونة للبشرة.</li>
+                    <li><span class="icon">💧</span> <strong>تريو ببتيد (TrioPeptide):</strong> مفعول ثلاثي ضد الشيخوخة لنتائج ملموسة ودائمة.</li>
+                </ul>
+                <p>تركيبة بـ <strong>ثلاثية المفعول ضد علامات الشيخوخة</strong>. سعة <span dir="ltr">15ml / 0.5 Fl.Oz</span>.</p>
+            </div>
+
+            <!-- الفرنسية -->
+            <div class="lang-fr">
+                <h2>Un Regard Jeune, Lumineux et Revitalisé</h2>
+                <p>Découvrez le <strong>Contour Yeux 3 en 1 Viedermina</strong> — un soin haute performance conçu pour traiter simultanément les trois principaux signes de fatigue du regard : les rides, les cernes et les poches.</p>
+                <p>Doté d’un <strong>applicateur bille massant</strong>, il offre une application fraiche et délassante qui dégonfle et revitalise instantanément la zone du contour des yeux.</p>
+                
+                <h3>Bienfaits clés</h3>
+                <ul>
+                    <li><span class="icon">✨</span> <strong>Anti-âge :</strong> Réduit visiblement les rides et ridules autour des yeux</li>
+                    <li><span class="icon">👁️</span> <strong>Anti-cernes :</strong> Atténue les cernes et illumine le regard</li>
+                    <li><span class="icon">💧</span> <strong>Anti-poches :</strong> Dégonfle et raffermit la zone des yeux</li>
+                </ul>
+
+                <h3>Ingrédients actifs</h3>
+                <ul>
+                    <li><span class="icon">🔬</span> <strong>Syn®-eye :</strong> Puissant actif anti-rides qui lisse et repulpe la peau</li>
+                    <li><span class="icon">✨</span> <strong>Collagène :</strong> Raffermit et redonne élasticité à la peau</li>
+                    <li><span class="icon">💧</span> <strong>TrioPeptide :</strong> Triple action anti-âge pour un résultat visible et durable</li>
+                </ul>
+                <p>Formule à <strong>triple action anti-âge</strong>. 15ml / 0.5 Fl.Oz.</p>
+            </div>
+        </div>
+
+        <!-- استمارة الطلب -->
+        <div class="card order-card" id="order-section">
+            <h2 style="text-align: center; color: var(--primary);">استمارة الطلب السريع - متجر زينة</h2>
+            <p style="text-align: center; font-size: 0.9rem; margin-bottom: 16px;">املئي بياناتك الآن واستفيدي من تخفيضات اليوم قبل نفاد الكمية</p>
+
+            <form id="checkoutForm" onsubmit="sendOrder(event)">
+                
+                <label style="font-weight: 800; display: block; margin-bottom: 8px;">اختاري العرض المناسب لكِ:</label>
+                <div class="offers-container">
+                    
+                    <!-- عرض 1 عبوة: 250 درهم -->
+                    <label class="offer-card" id="card-1" onclick="selectOffer(1, 250, 0)">
+                        <div class="offer-left">
+                            <input type="radio" name="offerRadio" class="offer-radio" value="1">
+                            <div>
+                                <span class="offer-title">عبوة واحدة (1)</span>
+                            </div>
+                        </div>
+                        <div class="offer-pricing">
+                            <!-- سعر العبوة الواحدة: 250 درهم -->
+                            <span class="price-final">250 درهم</span>
+                        </div>
+                    </label>
+
+                    <!-- عرض عبوتان: 500 درهم ناقص 10% = 450 درهم -->
+                    <label class="offer-card active" id="card-2" onclick="selectOffer(2, 450, 10)">
+                        <div class="offer-left">
+                            <input type="radio" name="offerRadio" class="offer-radio" value="2" checked>
+                            <div>
+                                <span class="offer-title">عبوتان (2)</span>
+                                <span class="offer-badge best">خصم 10% - الأكثر طلباً</span>
+                            </div>
+                        </div>
+                        <div class="offer-pricing">
+                            <!-- سعر العبوتين بعد خصم 10%: 450 درهم بدل 500 DH -->
+                            <span class="price-final">450 درهم</span>
+                            <span class="price-old">500 DH</span>
+                        </div>
+                    </label>
+
+                    <!-- عرض 3 عبوات: 750 درهم ناقص 20% = 600 درهم -->
+                    <label class="offer-card" id="card-3" onclick="selectOffer(3, 600, 20)">
+                        <div class="offer-left">
+                            <input type="radio" name="offerRadio" class="offer-radio" value="3">
+                            <div>
+                                <span class="offer-title">3 عبوات (3)</span>
+                                <span class="offer-badge">خصم 20%</span>
+                            </div>
+                        </div>
+                        <div class="offer-pricing">
+                            <!-- سعر 3 عبوات بعد خصم 20%: 600 درهم بدل 750 DH -->
+                            <span class="price-final">600 درهم</span>
+                            <span class="price-old">750 DH</span>
+                        </div>
+                    </label>
+
+                </div>
+
+                <!-- جدول الحسابات التلقائي -->
+                <div class="price-summary-box">
+                    <div class="summary-row">
+                        <span>السعر الإجمالي:</span>
+                        <span id="subtotalDisplay">500 درهم</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>الخصم المطبق:</span>
+                        <span id="discountDisplay" class="discount-highlight">-50 درهم (خصم 10%)</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>المجموع الصافي للدفع:</span>
+                        <span id="finalDisplay" class="highlight-price">450 درهم</span>
+                    </div>
+                </div>
+
+                <!-- معلومات الزبون -->
+                <div class="form-group">
+                    <label for="name">الاسم الكامل:</label>
+                    <input type="text" id="name" class="form-control" placeholder="مثال: نوال الفاسي" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف (للتواصل والتوصيل):</label>
+                    <input type="tel" id="phone" class="form-control" dir="ltr" placeholder="06XXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">المدينة والعنوان:</label>
+                    <input type="text" id="city" class="form-control" placeholder="اسم المدينة والحي أو العنوان" required>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    🛒 اضغطي هنا لتأكيد طلبك الآن
+                </button>
+            </form>
+
+            <div class="trust-badges">
+                <span>🚚 توصيل سريع لجميع المدن</span>
+                <span>💵 الدفع عند الاستلام</span>
+                <span>💯 منتج أصلي ومضمون</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- زر الطلب المتنقل -->
+    <div class="floating-order-wrapper">
+        <a href="#order-section" class="floating-order-btn">
+            <span>🛒 اضغطي هنا للطلب من متجر زينة</span>
+        </a>
+    </div>
+
+    <!-- السكربت البرمجي -->
+    <script>
+        // رقم الواتساب المحدث لمتجر زينة
+        const STORE_PHONE_NUMBER = "212639213483";
+        const BASE_UNIT_PRICE = 250; // تعديل السعر الأساسي للعبوة الواحدة إلى 250 درهم
+
+        let currentQuantity = 2;
+        let currentFinalPrice = 450; // تعديل السعر النهائي الافتراضي لـ 2 عبوات بخصم 10% إلى 450 درهم
+        let currentDiscountPercent = 10;
+
+        // تبديل الصور في المعرض
+        function switchImage(src, element) {
+            document.getElementById('mainDisplayImage').src = src;
+            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // اختيار العرض وتحديث الفاتورة
+        function selectOffer(qty, finalPrice, discountPercent) {
+            currentQuantity = qty;
+            currentFinalPrice = finalPrice;
+            currentDiscountPercent = discountPercent;
+
+            document.querySelectorAll('.offer-card').forEach(card => card.classList.remove('active'));
+            document.getElementById(`card-${qty}`).classList.add('active');
+            document.getElementById(`card-${qty}`).querySelector('input[type="radio"]').checked = true;
+
+            const subtotal = qty * BASE_UNIT_PRICE;
+            const discountAmount = subtotal - finalPrice;
+
+            document.getElementById('subtotalDisplay').innerText = `${subtotal} درهم`;
+            
+            if (discountAmount > 0) {
+                document.getElementById('discountDisplay').innerText = `-${discountAmount} درهم (خصم ${discountPercent}%)`;
+            } else {
+                document.getElementById('discountDisplay').innerText = `لا يوجد خصم (0 درهم)`;
+            }
+
+            document.getElementById('finalDisplay').innerText = `${finalPrice} درهم`;
+        }
+
+        // إرسال الطلب عبر الواتساب
+        function sendOrder(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const customerPhone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            const subtotal = currentQuantity * BASE_UNIT_PRICE;
+            const discountAmount = subtotal - currentFinalPrice;
+
+            const message = `🌸 *طلب جديد من متجر زينة (Zeina)* 🌸%0A` +
+                            `------------------------------%0A` +
+                            `👤 *الاسم:* ${encodeURIComponent(name)}%0A` +
+                            `📱 *رقم الزبون:* ${encodeURIComponent(customerPhone)}%0A` +
+                            `📍 *المدينة والعنوان:* ${encodeURIComponent(city)}%0A` +
+                            `👁️ *المنتج:* محيط العينين 3 في 1 Viedermina Contour Yeux%0A` +
+                            `📦 *الكمية المطلوبة:* ${currentQuantity} عبوات%0A` +
+                            `💰 *السعر الأصلي:* ${subtotal} درهم%0A` +
+                            `🎁 *الخصم:* ${discountAmount} درهم (${currentDiscountPercent}%%)%0A` +
+                            `💵 *المجموع الصافي للدفع:* *${currentFinalPrice} درهم*%0A` +
+                            `------------------------------%0A` +
+                            `المرجو مراجعة وتأكيد الطلبية للشحن.`;
+
+            const whatsappUrl = `https://wa.me/${STORE_PHONE_NUMBER}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
