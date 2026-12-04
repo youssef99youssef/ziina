@@ -35,7 +35,6 @@
             padding-bottom: 95px;
         }
 
-        /* ترويسة متجر زينة */
         .store-header {
             background: #ffffff;
             text-align: center;
@@ -59,7 +58,6 @@
             margin-right: 6px;
         }
 
-        /* شريط الإعلان */
         .top-bar {
             background: linear-gradient(90deg, #c026d3, #db2777);
             color: #fff;
@@ -75,7 +73,6 @@
             padding: 16px;
         }
 
-        /* معرض الوسائط (فيديو + صور) */
         .media-showcase {
             display: grid;
             grid-template-columns: 1fr;
@@ -112,7 +109,6 @@
             border: 0;
         }
 
-        /* معرض الصور المصغرة والأساسية */
         .gallery-box {
             display: flex;
             flex-direction: column;
@@ -162,7 +158,6 @@
             object-fit: cover;
         }
 
-        /* بطاقة المحتوى والوصف */
         .card {
             background: #ffffff;
             border-radius: var(--radius);
@@ -193,7 +188,6 @@
             top: 0;
         }
 
-        /* القسم الفرنسي */
         .lang-fr {
             direction: ltr;
             text-align: left;
@@ -213,7 +207,6 @@
             left: 0;
         }
 
-        /* صندوق الطلب */
         .order-card {
             border: 2px solid var(--primary);
             background: #ffffff;
@@ -247,7 +240,6 @@
             border-color: var(--primary);
         }
 
-        /* عروض الكمية */
         .offers-container {
             display: flex;
             flex-direction: column;
@@ -330,7 +322,6 @@
             margin-left: 6px;
         }
 
-        /* ملخص الحساب التلقائي */
         .price-summary-box {
             background: #f8fafc;
             border: 1px dashed #cbd5e1;
@@ -395,7 +386,6 @@
             color: #475569;
         }
 
-        /* زر الطلب المتنقل */
         .floating-order-wrapper {
             position: fixed;
             bottom: 15px;
@@ -439,21 +429,17 @@
 </head>
 <body>
 
-    <!-- ترويسة متجر زينة -->
     <header class="store-header">
         <div class="store-logo">زينة <span>ZEINA</span></div>
     </header>
 
-    <!-- شريط الإعلان -->
     <div class="top-bar">
         ✨ عناية استثنائية من متجر زينة + التوصيل متوفر والدفع بعد الاستلام ✨
     </div>
 
     <div class="container">
         
-        <!-- استعراض الفيديو والصور (Media Showcase) -->
         <div class="media-showcase">
-            <!-- فيديو المنتج التطبيقي -->
             <div class="video-box">
                 <div class="video-wrapper">
                     <iframe 
@@ -464,7 +450,6 @@
                 </div>
             </div>
 
-            <!-- صور المنتج مع إمكانية التبديل بالنقر -->
             <div class="gallery-box">
                 <div class="main-img-box">
                     <img id="mainDisplayImage" src="https://mowarid.ma/api/media/1785042441189-shopify-migration-e454addc-contour-yeux-3-en-1-tonicit-vi-0.jpg" alt="Viedermina Contour Yeux">
@@ -483,9 +468,7 @@
             </div>
         </div>
 
-        <!-- تفاصيل المنتج (العربية والفرنسية) -->
         <div class="card">
-            <!-- العربية -->
             <div dir="rtl">
                 <h2>نظرة شابة، مضيئة ومفعمة بالحيوية</h2>
                 <p>اكتشفي <strong>محيط العينين 3 في 1 Viedermina Contour Yeux</strong> — عناية فائقة الفعالية صُممت لتعالج في وقت واحد العلامات الثلاث الرئيسية لإرهاق النظرة: التجاعيد، الهالات السوداء والانتفاخات.</p>
@@ -507,7 +490,6 @@
                 <p>تركيبة بـ <strong>ثلاثية المفعول ضد علامات الشيخوخة</strong>. سعة <span dir="ltr">15ml / 0.5 Fl.Oz</span>.</p>
             </div>
 
-            <!-- الفرنسية -->
             <div class="lang-fr">
                 <h2>Un Regard Jeune, Lumineux et Revitalisé</h2>
                 <p>Découvrez le <strong>Contour Yeux 3 en 1 Viedermina</strong> — un soin haute performance conçu pour traiter simultanément les trois principaux signes de fatigue du regard : les rides, les cernes et les poches.</p>
@@ -530,7 +512,6 @@
             </div>
         </div>
 
-        <!-- استمارة الطلب -->
         <div class="card order-card" id="order-section">
             <h2 style="text-align: center; color: var(--primary);">استمارة الطلب السريع - متجر زينة</h2>
             <p style="text-align: center; font-size: 0.9rem; margin-bottom: 16px;">املئي بياناتك الآن واستفيدي من تخفيضات اليوم قبل نفاد الكمية</p>
@@ -540,8 +521,8 @@
                 <label style="font-weight: 800; display: block; margin-bottom: 8px;">اختاري العرض المناسب لكِ:</label>
                 <div class="offers-container">
                     
-                    <!-- عرض 1 عبوة -->
-                    <label class="offer-card" id="card-1" onclick="selectOffer(1, 100, 0)">
+                    <!-- عرض 1 عبوة: 250 درهم -->
+                    <label class="offer-card" id="card-1" onclick="selectOffer(1, 250, 0)">
                         <div class="offer-left">
                             <input type="radio" name="offerRadio" class="offer-radio" value="1">
                             <div>
@@ -549,12 +530,12 @@
                             </div>
                         </div>
                         <div class="offer-pricing">
-                            <span class="price-final">100 درهم</span>
+                            <!-- <!-- سعر العبوة الواحدة: 250 درهم --> -->
                         </div>
                     </label>
 
-                    <!-- عرض عبوتان (خصم 10%) -->
-                    <label class="offer-card active" id="card-2" onclick="selectOffer(2, 180, 10)">
+                    <!-- عرض عبوتان: 500 درهم ناقص 10% = 450 درهم -->
+                    <label class="offer-card active" id="card-2" onclick="selectOffer(2, 450, 10)">
                         <div class="offer-left">
                             <input type="radio" name="offerRadio" class="offer-radio" value="2" checked>
                             <div>
@@ -563,13 +544,12 @@
                             </div>
                         </div>
                         <div class="offer-pricing">
-                            <span class="price-final">180 درهم</span>
-                            <span class="price-old">200 DH</span>
+                            <!-- <!-- سعر العبوتين بعد خصم 10%: 450 درهم بدل 500 DH --> -->
                         </div>
                     </label>
 
-                    <!-- عرض 3 عبوات (خصم 20%) -->
-                    <label class="offer-card" id="card-3" onclick="selectOffer(3, 240, 20)">
+                    <!-- عرض 3 عبوات: 750 درهم ناقص 20% = 600 درهم -->
+                    <label class="offer-card" id="card-3" onclick="selectOffer(3, 600, 20)">
                         <div class="offer-left">
                             <input type="radio" name="offerRadio" class="offer-radio" value="3">
                             <div>
@@ -578,30 +558,27 @@
                             </div>
                         </div>
                         <div class="offer-pricing">
-                            <span class="price-final">240 درهم</span>
-                            <span class="price-old">300 DH</span>
+                            <!-- <!-- سعر 3 عبوات بعد خصم 20%: 600 درهم بدل 750 DH --> -->
                         </div>
                     </label>
 
                 </div>
 
-                <!-- جدول الحسابات التلقائي -->
                 <div class="price-summary-box">
                     <div class="summary-row">
                         <span>السعر الإجمالي:</span>
-                        <span id="subtotalDisplay">200 درهم</span>
+                        <span id="subtotalDisplay">500 درهم</span>
                     </div>
                     <div class="summary-row">
                         <span>الخصم المطبق:</span>
-                        <span id="discountDisplay" class="discount-highlight">-20 درهم (خصم 10%)</span>
+                        <span id="discountDisplay" class="discount-highlight">-50 درهم (خصم 10%)</span>
                     </div>
                     <div class="summary-row total-row">
                         <span>المجموع الصافي للدفع:</span>
-                        <span id="finalDisplay" class="highlight-price">180 درهم</span>
+                        <span id="finalDisplay" class="highlight-price">450 درهم</span>
                     </div>
                 </div>
 
-                <!-- معلومات الزبون -->
                 <div class="form-group">
                     <label for="name">الاسم الكامل:</label>
                     <input type="text" id="name" class="form-control" placeholder="مثال: نوال الفاسي" required>
@@ -631,31 +608,26 @@
 
     </div>
 
-    <!-- زر الطلب المتنقل -->
     <div class="floating-order-wrapper">
         <a href="#order-section" class="floating-order-btn">
             <span>🛒 اضغطي هنا للطلب من متجر زينة</span>
         </a>
     </div>
 
-    <!-- السكربت البرمجي -->
     <script>
-        // رقم الواتساب المخصص لمتجر زينة
         const STORE_PHONE_NUMBER = "212644733932";
-        const BASE_UNIT_PRICE = 200;
+        const BASE_UNIT_PRICE = 250; // تم تغيير السعر الأساسي للعبوة إلى 250 درهم
 
         let currentQuantity = 2;
-        let currentFinalPrice = 380;
+        let currentFinalPrice = 450; // تم تحديث السعر الافتراضي للعبوتين (خصم 10%) إلى 450 درهم
         let currentDiscountPercent = 10;
 
-        // تبديل الصور في المعرض
         function switchImage(src, element) {
             document.getElementById('mainDisplayImage').src = src;
             document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
             element.classList.add('active');
         }
 
-        // اختيار العرض وتحديث الفاتورة
         function selectOffer(qty, finalPrice, discountPercent) {
             currentQuantity = qty;
             currentFinalPrice = finalPrice;
@@ -679,7 +651,6 @@
             document.getElementById('finalDisplay').innerText = `${finalPrice} درهم`;
         }
 
-        // إرسال الطلب عبر الواتساب
         function sendOrder(e) {
             e.preventDefault();
 
