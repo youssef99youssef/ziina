@@ -439,6 +439,15 @@
 
     <!-- Meta Pixel Code -->
     <script>
+    function generateEventId(prefix = 'evt') {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            return `${prefix}_${window.crypto.randomUUID()}`;
+        }
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 10)}`;
+    }
+
+    const pageViewEventId = generateEventId('pv');
+
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -447,8 +456,9 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+
     fbq('init', '1724362732808643');
-    fbq('track', 'PageView');
+    fbq('track', 'PageView', {}, { eventID: pageViewEventId });
     </script>
     <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1724362732808643&ev=PageView&noscript=1"
@@ -697,7 +707,7 @@
             document.getElementById('finalDisplay').innerText = `${finalPrice} درهم`;
         }
 
-        // إرسال الطلب عبر الواتساب + تسجيل حدث Purchase في Meta Pixel
+        // إرسال الطلب عبر الواتساب + تسجيل حدث Purchase في Meta Pixel مع eventID
         function sendOrder(e) {
             e.preventDefault();
 
@@ -706,15 +716,26 @@
             const city = document.getElementById('city').value;
             const subtotal = currentQuantity * BASE_UNIT_PRICE;
             const discountAmount = subtotal - currentFinalPrice;
+            const purchaseEventId = generateEventId('pur');
 
-            // إرسال حدث Purchase إلى Meta Pixel بقيمة الطلب
             if (typeof fbq === 'function') {
-                fbq('track', 'Purchase', {
-                    value: currentFinalPrice,
-                    currency: 'MAD',
-                    content_name: 'Viedermina Contour Yeux 3 en 1',
-                    num_items: currentQuantity
-                });
+                fbq(
+                    'track',
+                    'Purchase',
+                    {
+                        value: currentFinalPrice,
+                        currency: 'MAD',
+                        content_name: 'Viedermina Contour Yeux 3 en 1',
+                        contents: [
+                            {
+                                id: 'viedermina-contour-yeux-15ml',
+                                quantity: currentQuantity
+                            }
+                        ],
+                        num_items: currentQuantity
+                    },
+                    { eventID: purchaseEventId }
+                );
             }
 
             const message = `🌸 *طلب جديد من متجر زينة (Zeina)* 🌸%0A` +
@@ -731,7 +752,10 @@
                             `المرجو مراجعة وتأكيد الطلبية للشحن.`;
 
             const whatsappUrl = `https://wa.me/${STORE_PHONE_NUMBER}?text=${message}`;
-            window.open(whatsappUrl, '_blank');
+
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 250);
         }
     </script>
 </body>
